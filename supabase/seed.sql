@@ -3,7 +3,8 @@
 -- 20261221011112_create_category_table_and_link_data.sql 에서 이미 만들어진다.
 --
 -- 여러 번 실행해도 중복으로 들어가지 않는다.
--- 임베딩(data.embedding)은 넣지 않는다. 시드 후 Edge Function `embed-data`를 호출하면 채워진다.
+-- 임베딩(data.embedding)은 넣지 않는다. Vault에 'embed_data_url'이 등록돼 있으면 트리거가
+-- embed-data를 자동 호출해 채우고, 없으면 시드 후 embed-data를 직접 호출하면 된다.
 
 -- 1) 테스트 사용자 (비밀번호: Test1234!)
 insert into auth.users (
